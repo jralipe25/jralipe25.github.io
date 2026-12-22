@@ -621,8 +621,8 @@ p {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
-  gap: clamp(2.25rem, 5vw, 4.25rem);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1.02fr);
+  gap: clamp(2.25rem, 4.5vw, 3.75rem);
   align-items: center;
 }
 
@@ -765,10 +765,17 @@ p {
 
 .dossier-row-val {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.73rem;
   color: var(--ink-muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 440px) {
+  .dossier-row-val {
+    white-space: normal;
+  }
 }
 
 @media (max-width: 900px) {
