@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digitizing RA 12009 Public Procurement — Dr. John Rey Alipe</title>
+  <meta name="description" content="Architecture notes on building an RA 12009-compliant Bids and Awards Committee (BAC) Management System using Java 21, Vaadin 24, Spring Boot 3.2, and immutable audit logging.">
+  <link rel="canonical" href="https://jralipe25.github.io/posts/bac-management-ra-12009/">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var s=localStorage.getItem('jra-theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body data-root="../../">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand"><span class="brand-name">John Rey Alipe</span><span class="brand-sub">DIT — Artificial Intelligence</span></a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../../" class="nav-link">Home</a><a href="../../works/" class="nav-link">Works</a><a href="../../research/" class="nav-link">Research</a><a href="../" class="nav-link" aria-current="page">Posts</a><a href="../../cv/" class="nav-link">CV</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="../../" class="nav-link">Home</a><a href="../../works/" class="nav-link">Works</a><a href="../../research/" class="nav-link">Research</a><a href="../" class="nav-link" aria-current="page">Posts</a><a href="../../cv/" class="nav-link">CV &amp; Inquiry</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="article-wrap">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../../">Home</a> <span>/</span> <a href="../">Posts</a> <span>/</span> <span>BAC Management System</span>
+      </nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow">Software Architecture · Civic Systems</p>
+          <h1>Digitizing RA 12009 Public Procurement: Architecture Notes on the BAC Management System</h1>
+          <p class="article-lead">
+            Translating Philippine New Government Procurement Act requirements into a strongly typed Java 21, Vaadin 24, and Spring Boot 3.2 platform with immutable audit logs and observer transparency.
+          </p>
+          <div class="article-byline">
+            <span>By Dr. John Rey Alcances Alipe</span>
+            <span>August 2026</span>
+            <span>6 min read</span>
+          </div>
+        </header>
+
+        <div class="article-prose">
+          <p>
+            Public procurement leaves little room for ambiguity. Under <strong>Republic Act 12009</strong> (the New Government Procurement Act) and its Implementing Rules and Regulations, every stage—from initial purchase request through market scoping, bidding, evaluation, contract award, and sign-off—must remain accountable to both internal leadership and external observers.
+          </p>
+          <p>
+            The <a href="https://github.com/jralipe25/bac-management-system" target="_blank" rel="noopener noreferrer">BAC Management System</a> models that entire lifecycle in a unified enterprise Java stack: <strong>Java 21</strong>, <strong>Vaadin 24 (Flow)</strong>, <strong>Spring Boot 3.2</strong>, <strong>Spring Security 6</strong>, and <strong>Spring Data JPA / Hibernate 6</strong>—running against H2 during development and cleanly targeting PostgreSQL or Oracle for institutional deployment.
+          </p>
+
+          <h2>Modeling Roles &amp; Statutory Transparency</h2>
+          <p>
+            Procurement systems succeed when access control mirrors institutional governance rather than bolting permissions on at the end. Routes across the application enforce distinct capabilities for the <strong>BAC Chair</strong>, <strong>BAC Members</strong>, <strong>BAC Secretariat</strong>, <strong>Head of Procuring Entity (HOPE)</strong>, and read-only <strong>COA/CSO Observers</strong>:
+          </p>
+          <ul>
+            <li><strong>Purchase Requests &amp; Market Scoping:</strong> Accessible to BAC leadership, secretariat, and HOPE to assemble requirements and market baselines before public posting.</li>
+            <li><strong>Bidding &amp; Evaluation:</strong> Open to observers on a read-only basis. <code>BidService.recordBidOpening()</code> automatically ranks technically compliant bidders to support Lowest Calculated Responsive Bid (LCRB) determination under <strong>Section 34</strong>.</li>
+            <li><strong>Digital Sign-Offs:</strong> <code>SignOffService.sign()</code> stamps actor identity, role, and timestamp directly into persistent records aligned with <strong>Section 63</strong> transparency expectations.</li>
+            <li><strong>Immutable Audit Trail:</strong> Every mutating action calls <code>AuditService.log()</code>, creating append-only records reviewable by the BAC Chair, HOPE, and observers.</li>
+          </ul>
+
+          <h2>Why Server-Side Vaadin 24 + Spring Boot?</h2>
+          <p>
+            For internal government workflows rich in structured forms, approval grids, and strict authorization boundaries, server-side Java UI frameworks reduce surface area dramatically. Validation rules, entity state transitions (<code>PRStatus</code>, <code>BidStatus</code>, <code>ProcurementMode</code>), and role checks stay close to the domain model instead of duplicating across disparate frontend and backend codebases.
+          </p>
+
+          <div class="callout">
+            <div class="callout-label">Production Hardening Checklist</div>
+            <p>
+              The repository documents a clear path from dev seed mode to production: switching from H2 to PostgreSQL or Oracle, replacing in-memory users with BCrypt-backed JPA or agency SSO/LDAP, managing schemas with Flyway/Liquibase, removing dev seed initializers, running TLS termination, and wiring JasperReports templates for PMR PDF exports.
+            </p>
+          </div>
+
+          <div class="btn-row" style="margin-top:2rem;">
+            <a href="../../works/#bac" class="btn btn-primary btn-sm">Inspect Architecture Schematic →</a>
+            <a href="https://github.com/jralipe25/bac-management-system" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View Source on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <nav class="post-nav" aria-label="Post navigation">
+        <a href="../doctorate-leadership-isufst/" class="post-nav-card">
+          <span class="post-nav-label">← Previous Essay</span>
+          <span class="post-nav-title">Balancing a Doctorate in AI, Program Leadership &amp; Shipping Production Software at ISUFST</span>
+        </a>
+        <a href="../mentoring-iot-ml-capstones/" class="post-nav-card post-nav-card--next">
+          <span class="post-nav-label">Next Essay →</span>
+          <span class="post-nav-title">Mentoring Student IoT &amp; Machine Learning Capstones: Flood Monitoring &amp; Egg Crack Detection</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:0;">
+        <span>© 2026 Dr. John Rey Alipe · Field Notes</span>
+        <span><a href="../">Back to All Essays</a> · <a href="mailto:jralipe@isufst.edu.ph">jralipe@isufst.edu.ph</a></span>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/data.js"></script>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>
